@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { reviews } from "@/constants/site";
 
 const clamp = (value: number, min: number, max: number) =>
@@ -62,7 +63,14 @@ export default function Reviews() {
                     <strong>{item.name}</strong>
                     <span>{item.role}</span>
                   </div>
-                  <span>{item.name.charAt(0)}</span>
+                  <span className="review-avatar">
+                    <Image
+                      src={item.avatar}
+                      alt={`${item.name} avatar`}
+                      width={180}
+                      height={180}
+                    />
+                  </span>
                 </div>
               </article>
             ))}

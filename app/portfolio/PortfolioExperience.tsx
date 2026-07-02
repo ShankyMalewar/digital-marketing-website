@@ -307,6 +307,15 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 function ProofSlides() {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const slideProof = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const distance = Math.min(track.clientWidth * 0.82, 860);
+    track.scrollBy({ left: distance * direction, behavior: "smooth" });
+  };
+
   return (
     <section className={styles.proofSlidesSection} data-section-word="Brand Proof">
       <div className={styles.proofSlidesInner}>
@@ -330,7 +339,17 @@ function ProofSlides() {
           <span>Presentation-ready</span>
         </motion.div>
 
+        <motion.div {...fadeUp} className={styles.proofSlideControls} aria-label="Brand proof slide controls">
+          <button type="button" onClick={() => slideProof(-1)} aria-label="Previous proof slide">
+            <span aria-hidden="true">&lt;-</span>
+          </button>
+          <button type="button" onClick={() => slideProof(1)} aria-label="Next proof slide">
+            <span aria-hidden="true">-&gt;</span>
+          </button>
+        </motion.div>
+
         <motion.div
+          ref={trackRef}
           {...fadeUp}
           className={styles.proofSlidesTrack}
           onWheel={(event) => {

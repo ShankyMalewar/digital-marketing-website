@@ -952,6 +952,58 @@
   scrollbar-width: none;
 }
 
+.proofSlideControls {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin: -6px 0 8px;
+  pointer-events: none;
+  position: relative;
+  z-index: 8;
+}
+
+.proofSlideControls button {
+  align-items: center;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(93, 218, 255, 0.34);
+  border-radius: 999px;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.16) inset;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 950;
+  height: 44px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  pointer-events: auto;
+  transition:
+    background 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s var(--ease-out);
+  width: 58px;
+}
+
+.proofSlideControls button:hover {
+  background: rgba(93, 218, 255, 0.22);
+  border-color: rgba(255, 217, 23, 0.44);
+  box-shadow:
+    0 18px 48px rgba(0, 174, 239, 0.18),
+    0 0 0 1px rgba(255, 217, 23, 0.16) inset;
+  color: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.proofSlideControls button:focus-visible {
+  outline: 3px solid rgba(255, 217, 23, 0.72);
+  outline-offset: 3px;
+}
+
 .proofSlidesTrack::-webkit-scrollbar {
   display: none;
 }

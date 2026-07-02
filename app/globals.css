@@ -3303,43 +3303,77 @@ button:focus-visible {
 
 .review-scroll-card {
   align-items: center;
-  border: 12px solid #fff;
+  border: 0;
   border-radius: 18px;
   box-shadow: 0 24px 72px rgba(9, 9, 9, 0.1);
   color: var(--color-blue);
   display: flex;
   height: 286px;
   justify-content: center;
+  overflow: hidden;
   position: relative;
   width: 230px;
 }
 
 .review-scroll-card--blue {
-  background: linear-gradient(145deg, #e9f0ff, #ffffff);
+  background:
+    radial-gradient(circle at 50% 34%, rgba(0, 174, 239, 0.22), transparent 30%),
+    linear-gradient(145deg, #e9f0ff, #ffffff);
 }
 
 .review-scroll-card--yellow {
-  background: linear-gradient(145deg, #fff4a6, #ffffff);
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 217, 23, 0.28), transparent 32%),
+    linear-gradient(145deg, #fff4a6, #ffffff);
 }
 
 .review-scroll-card--paper {
-  background: linear-gradient(145deg, #f7f5ef, #ffffff);
+  background:
+    radial-gradient(circle at 50% 34%, rgba(35, 88, 167, 0.14), transparent 32%),
+    linear-gradient(145deg, #f7f5ef, #ffffff);
 }
 
-.review-scroll-card > span {
-  font-size: 5rem;
-  font-weight: 800;
+.review-avatar {
+  align-items: center;
+  background: #fff;
+  border-radius: inherit;
+  box-shadow: none;
+  color: var(--color-blue);
+  display: inline-flex;
+  inset: 0;
+  height: 100%;
+  justify-content: center;
+  line-height: 1;
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+}
+
+.review-avatar::after {
+  display: none;
+}
+
+.review-avatar img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  padding: 0;
+  width: 100%;
 }
 
 .review-name-card {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 18px 44px rgba(9, 9, 9, 0.12);
-  padding: 14px 18px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 0;
+  bottom: 0;
+  box-shadow: 0 -18px 44px rgba(9, 9, 9, 0.08);
+  left: 0;
+  padding: 14px 16px 16px;
   position: absolute;
-  right: -34%;
+  right: 0;
   text-align: left;
-  top: -26px;
   z-index: 2;
 }
 
@@ -3349,13 +3383,17 @@ button:focus-visible {
 }
 
 .review-name-card strong {
-  font-size: 1.2rem;
+  color: var(--color-blue);
+  font-size: 1.05rem;
+  line-height: 1.05;
 }
 
 .review-name-card span {
   color: var(--color-yellow);
-  font-weight: 800;
-  margin-top: 4px;
+  font-size: 0.88rem;
+  font-weight: 950;
+  line-height: 1.2;
+  margin-top: 5px;
 }
 
 .review-section blockquote {
@@ -6423,8 +6461,18 @@ button:focus-visible {
     width: 180px;
   }
 
-  .review-scroll-card > span {
-    font-size: 4rem;
+  .review-avatar {
+    border-radius: 24px;
+    height: 148px;
+    width: 124px;
+  }
+
+  .review-avatar::after {
+    border-width: 4px;
+    bottom: 8px;
+    height: 20px;
+    right: 8px;
+    width: 20px;
   }
 
   .about-page {

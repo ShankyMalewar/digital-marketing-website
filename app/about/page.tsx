@@ -39,7 +39,7 @@ const teamMembers = [
   {
     name: "Romesh Waghmare",
     role: "Operational Manager / Brand Strategist",
-    image: "/portfolio/employee/Romesh.jpg.jpeg",
+    image: "/portfolio/employee/Romesh.jpg%20.jpeg",
   },
   {
     name: "Rahul Lokhande",
@@ -58,8 +58,18 @@ const teamMembers = [
   },
   {
     name: "Payal",
-    role: "Role to be defined",
+    role: "Lead Content Generation",
     image: "/portfolio/employee/Payal.jpg.jpeg",
+  },
+  {
+    name: "Karan",
+    role: "Photographer",
+    image: "/portfolio/employee/Karan.jpg.jpeg",
+  },
+  {
+    name: "Pawan",
+    role: "Core Team",
+    image: "/portfolio/employee/Pawan.jpg.jpeg",
   },
 ];
 

@@ -156,28 +156,40 @@ export const projects = [
 
 export const reviews = [
   {
-    name: "Aarav Mehta",
-    role: "Retail Founder",
+    name: "Premkiran Pawar",
+    role: "GreenHabits Technology",
+    avatar: "/portfolio/avatars/a1.jpg",
     quote:
-      "AR Digitals helped us stop posting randomly and start showing up with a clear brand story. Customers finally understood what we offer.",
-    metric: "Stronger brand recall",
+      "A cleaner digital presence helped GreenHabits Technology communicate its work with more clarity, trust, and visibility.",
+    metric: "Technology brand visibility",
     tone: "blue",
   },
   {
-    name: "Neha Kapoor",
-    role: "Service Business Owner",
+    name: "Rohan Shinde",
+    role: "Vacationkart",
+    avatar: "/portfolio/avatars/54b19ada-d53e-4ee9-8882-9dfed1bf1396.jpg",
     quote:
-      "They bridged the gap between our business and our customers with ads, content, and a landing page that felt connected.",
-    metric: "+38% enquiries",
+      "Vacationkart needed a sharper online identity for travel-led discovery, and the digital system made the brand easier to notice.",
+    metric: "Travel brand discovery",
     tone: "yellow",
   },
   {
-    name: "Rohan Shah",
-    role: "Local Brand Director",
+    name: "Digvijay Jaiswal",
+    role: "Tilt Restaurant",
+    avatar: "/portfolio/avatars/bc9fd4bd-de9b-4555-976c-8360576c6708.jpg",
     quote:
-      "The best part was simple: we relaxed, they built the growth system, and our online presence started looking serious.",
-    metric: "+182% actions",
+      "Tilt Restaurant gained a stronger visual and content direction for showing up consistently across customer touchpoints.",
+    metric: "Restaurant content presence",
     tone: "paper",
+  },
+  {
+    name: "Vikram Singh",
+    role: "Kingstar Agritech",
+    avatar: "/portfolio/avatars/young-man-black-shirt.png",
+    quote:
+      "Kingstar Agritech used focused digital communication to make its brand story more professional, visible, and easy to understand.",
+    metric: "Agritech brand clarity",
+    tone: "blue",
   },
 ];
 
