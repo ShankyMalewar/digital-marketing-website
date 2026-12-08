@@ -56,7 +56,6 @@ const reelCuts = [
 
 const campaignBoards = [
   graphic("02.jpeg"), graphic("06.jpeg"),
-  graphic("05.jpeg"), graphic("07.jpeg"),
   graphic("08.jpeg"),
 ];
 
@@ -160,28 +159,10 @@ const campaigns = [
     desc: "A scenic campaign visual shaped to make the offer feel immediate and memorable.",
   },
   {
-    src: campaignBoards[4], num: "05",
+    src: campaignBoards[2], num: "05",
     title: "Launch Energy",
     label: "Campaign Visual",
     desc: "A high-impact creative built to carry product messaging across feeds.",
-  },
-  {
-    src: campaignBoards[2], num: "03",
-    title: "Festive Attention",
-    label: "Seasonal Campaign",
-    desc: "A festive visual built for instant recognition, high contrast and scroll-stopping seasonal energy.",
-  },
-  {
-    src: graphic("01.jpeg"), num: "06",
-    title: "Offer Clarity",
-    label: "Festive Offer",
-    desc: "A direct offer creative designed to make pricing, product and action instantly readable.",
-  },
-  {
-    src: campaignBoards[3], num: "04",
-    title: "Brand Recall",
-    label: "Social Creative",
-    desc: "A clean digital board designed for quick scanning and sharper recall.",
   },
   {
     src: campaignBoards[0], num: "01",
