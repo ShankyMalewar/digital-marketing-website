@@ -16,18 +16,31 @@ def local_agent_response(
     if intent == "website_audit":
         if not audit:
             return "Yes, I can do a quick website audit. Share the website link, and I will check basic SEO, CTA clarity, content structure, trust signals, and then suggest which AR Digitals services can help."
-        pain_points = "\n".join(f"- {point}" for point in audit["painPoints"])
-        return f"""I scanned {audit["url"]}.
+        gaps = audit.get("gaps", [])
+        if not gaps:
+            return f"""I ran a quick automated HTML scan of {audit['url']}.
 
-Quick findings:
-{pain_points}
+The checks for page title and description, headings, CTA labels, canonical URL, mobile viewport metadata, and image alt text did not flag a specific gap.
 
-Suggested AR Digitals help:
-- Website and SEO Growth for structure, metadata, and conversion clarity.
-- Social Media Marketing and Google Ads if the brand needs faster visibility.
-- Branding and Graphic Design if the page does not feel premium or trustworthy yet.
+This scan cannot verify visual mobile layout, page speed, accessibility, conversion analytics, or whether visitors use the CTAs. Those need a manual review."""
 
-Next step: share your business type, target city, and monthly marketing budget, and I can turn this into a campaign plan."""
+        findings = "\n".join(
+            f"- **{gap['issue']}** Evidence: {gap['evidence']} Why it matters: {gap['impact']}"
+            for gap in gaps[:5]
+        )
+        recommendations = "\n".join(
+            f"- **{gap['service']}:** {gap['fix']}"
+            for gap in gaps[:5]
+        )
+        return f"""I ran a quick automated HTML scan of {audit['url']}.
+
+### Gaps found
+{findings}
+
+### How AR Digitals can fix them
+{recommendations}
+
+This scan reviews HTML signals only. It does not measure visual mobile layout, page speed, accessibility, analytics, or actual conversion performance."""
 
     if intent == "resume_review":
         result = scan_resume_fit(resume_text or message)
