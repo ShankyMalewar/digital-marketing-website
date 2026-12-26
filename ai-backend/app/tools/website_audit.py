@@ -19,7 +19,12 @@ async def audit_website(url: str) -> dict | None:
             return None
 
         soup = BeautifulSoup(response.text[:180000], "html.parser")
-        title = soup.title.string.strip() if soup.title and soup.title.string else ""
+        title = soup.title.get_text(" ", strip=True) if soup.title else ""
+        title = re.sub(
+            r"\b(?:[A-Za-z]\s+){2,}[A-Za-z]\b",
+            lambda match: re.sub(r"\s+", "", match.group(0)),
+            title,
+        )
         description_tag = soup.find("meta", attrs={"name": re.compile("^description$", re.I)})
         description = description_tag.get("content", "").strip() if description_tag else ""
         h1_count = len(soup.find_all("h1"))
@@ -30,7 +35,7 @@ async def audit_website(url: str) -> dict | None:
         pain_points = [
             "Missing page title, which weakens SEO and sharing clarity." if not title else "",
             "Missing meta description, so search snippets may be weak." if not description else "",
-            "No visible H1 found, so the main offer may be unclear." if h1_count == 0 else "",
+            "No H1 heading was found in the page HTML, so the main offer may be unclear to search engines." if h1_count == 0 else "",
             "Multiple H1 tags found; the page may need cleaner hierarchy." if h1_count > 1 else "",
             "Few call-to-action signals found; visitors may not know the next step." if cta_count < 3 else "",
             "Low section structure; the page may need clearer service/proof sections." if h2_count < 2 else "",

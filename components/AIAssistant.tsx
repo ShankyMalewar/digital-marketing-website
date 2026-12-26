@@ -25,11 +25,15 @@ function Icon({ name }: { name: "close" | "send" | "sparkle" | "link" | "file" }
 }
 
 function formatInline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g);
   return parts.map((part, index) =>
-    part.startsWith("**") && part.endsWith("**")
-      ? <strong key={index}>{part.slice(2, -2)}</strong>
-      : part,
+    part.startsWith("**") && part.endsWith("**") ? <strong key={index}>{formatInline(part.slice(2, -2))}</strong>
+      : part.startsWith("`") && part.endsWith("`") ? <code key={index}>{part.slice(1, -1)}</code>
+        : part.startsWith("[") ? (() => {
+          const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+          return link ? <a key={index} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a> : part;
+        })()
+          : part,
   );
 }
 
@@ -37,6 +41,11 @@ function formatAssistantAnswer(content: string) {
   const blocks: ReactNode[] = [];
   let paragraph: string[] = [];
   let bullets: string[] = [];
+  const normalized = content
+    .replace(/\\([`*_{}\[\]()#+.!>|~-])/g, "$1")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -51,11 +60,16 @@ function formatAssistantAnswer(content: string) {
     }
   };
 
-  content.split(/\r?\n/).forEach((line) => {
+  normalized.split(/\r?\n/).forEach((line) => {
     const bullet = line.match(/^\s*[-*]\s+(.+)/);
+    const heading = line.match(/^\s*#{1,4}\s+(.+)/);
     if (bullet) {
       flushParagraph();
       bullets.push(bullet[1]);
+    } else if (heading) {
+      flushParagraph();
+      flushBullets();
+      blocks.push(<h4 key={`heading-${blocks.length}`}>{formatInline(heading[1])}</h4>);
     } else if (!line.trim()) {
       flushParagraph();
       flushBullets();
@@ -67,7 +81,7 @@ function formatAssistantAnswer(content: string) {
   flushParagraph();
   flushBullets();
 
-  return blocks.length ? blocks : <p>{content}</p>;
+  return blocks.length ? blocks : <p>{formatInline(normalized)}</p>;
 }
 
 function renderActions(actions?: AgentAction[]) {
