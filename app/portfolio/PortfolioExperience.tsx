@@ -35,14 +35,10 @@ const reelVideo = (f: string) => asset(`${reelBase}/${f}`);
 
 /* ─── Data ───────────────────────────────────────────────────────────── */
 const motionCuts = [
-  video("1.mp4"),
-  video("2.mp4"),
-  video("3.mp4"),
-  video("4.mp4"),
-  video("5.mp4"),
-  video("6.mp4"),
-  video("7.mp4"),
+  video("1 (6).mp4"),
   video("WhatsApp Video 2024-03-06 at 10.46.52 PM.mp4"),
+  reelVideo("tilt.mp4"),
+  reelVideo("3.mp4"),
 ];
 
 const reelCuts = [
@@ -55,7 +51,7 @@ const reelCuts = [
 ];
 
 const campaignBoards = [
-  graphic("02.jpeg"), graphic("06.jpeg"),
+  graphic("02.jpeg"), graphic("07.jpeg"),
   graphic("08.jpeg"),
 ];
 
@@ -63,7 +59,6 @@ const packagingBoards = [
   pack("Larisha 01.jpeg"),
   pack("Larisha 04.jpeg"),
   pack("sanyam foods_.jpg"),
-  pack("Screenshot 2026-05-30 230145.png"),
   pack("Screenshot 2026-05-30 230239.png"),
 ];
 
